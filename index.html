@@ -10,6 +10,7 @@
     />
     <title>Victoria Ko’re — Gospel Minister</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="supabase-config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -539,6 +540,7 @@
                   type="text"
                   autocomplete="name"
                   placeholder="How should I call you?"
+                  maxlength="120"
                   required
                 />
               </div>
@@ -550,6 +552,7 @@
                   type="email"
                   autocomplete="email"
                   placeholder="you@example.com"
+                  maxlength="254"
                   required
                 />
               </div>
@@ -561,6 +564,7 @@
                   type="tel"
                   autocomplete="tel"
                   placeholder="+234 800 000 0000"
+                  maxlength="40"
                   required
                 />
               </div>
@@ -571,6 +575,7 @@
                   name="message"
                   rows="3"
                   placeholder="Church invitation, event booking, partnership..."
+                  maxlength="5000"
                   required
                 ></textarea>
               </div>

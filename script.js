@@ -107,14 +107,60 @@ if (contactForm) {
     throw new Error("The contact email link must use a mailto URL.");
   }
 
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
 
     const data = new FormData(contactForm);
-    const subject = `Victoria Ko’re enquiry from ${data.get("name")}`;
-    const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\n\n${data.get("message")}`;
-    document.querySelector("#form-status").textContent = "Opening your email app to send your message to Victoria Ko’re Music…";
-    window.location.href = `${contactEmailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const formStatus = document.querySelector("#form-status");
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const config = window.SUPABASE_CONFIG;
+
+    if (!config?.url || !config.anonKey ||
+        config.url.includes("YOUR_PROJECT_ID") ||
+        config.anonKey.includes("YOUR_SUPABASE_PUBLIC_ANON_KEY")) {
+      const subject = `Victoria Ko’re enquiry from ${data.get("name")}`;
+      const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\n\n${data.get("message")}`;
+      formStatus.textContent = "The online form is not connected yet. Opening your email app instead…";
+      window.location.href = `${contactEmailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    submitButton.disabled = true;
+    formStatus.textContent = "Saving your enquiry…";
+
+    try {
+      const response = await fetch(
+        `${config.url.replace(/\/+$/, "")}/rest/v1/contact_inquiries`,
+        {
+          method: "POST",
+          headers: {
+            apikey: config.anonKey,
+            Authorization: `Bearer ${config.anonKey}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({
+            name: data.get("name"),
+            email: data.get("email"),
+            phone: data.get("phone"),
+            message: data.get("message"),
+          }),
+        },
+      );
+
+      if (!response.ok) {
+        const details = await response.text();
+        throw new Error(`Supabase returned ${response.status}: ${details}`);
+      }
+
+      formStatus.textContent = "Thanks — your enquiry has been saved. Victoria Ko’re Music will follow up soon.";
+      contactForm.reset();
+    } catch (error) {
+      console.error("Could not save the contact enquiry.", error);
+      formStatus.textContent = "We couldn’t save your enquiry. Please try again or email Victoria Ko’re Music directly.";
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 }
