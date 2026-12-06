@@ -7,6 +7,53 @@ const lightboxImage = lightbox?.querySelector("img");
 const lightboxCaption = lightbox?.querySelector(".lightbox-caption");
 const siteHeader = document.querySelector(".site-header");
 
+const pageLoader = document.querySelector("#page-loader");
+if (pageLoader) {
+  const progressBar = pageLoader.querySelector(".page-loader-track");
+  const progressFill = pageLoader.querySelector(".page-loader-fill");
+  const progressLabel = pageLoader.querySelector(".page-loader-value");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const startedAt = performance.now();
+  const animationDuration = prefersReducedMotion ? 180 : 1400;
+  const minimumDuration = prefersReducedMotion ? 250 : 1400;
+  let animationFrame;
+  let completed = false;
+
+  const setProgress = (value) => {
+    progressBar.setAttribute("aria-valuenow", String(value));
+    progressFill.style.width = `${value}%`;
+    progressLabel.textContent = `${value}%`;
+  };
+
+  const animateProgress = (timestamp) => {
+    const progress = Math.min(90, Math.floor(((timestamp - startedAt) / animationDuration) * 18) * 5);
+    setProgress(progress);
+    if (progress < 90) animationFrame = requestAnimationFrame(animateProgress);
+  };
+
+  const finishLoading = () => {
+    if (completed) return;
+    completed = true;
+    const remainingMinimumTime = Math.max(0, minimumDuration - (performance.now() - startedAt));
+
+    window.setTimeout(() => {
+      cancelAnimationFrame(animationFrame);
+      setProgress(100);
+      window.setTimeout(() => {
+        pageLoader.classList.add("is-leaving");
+        window.setTimeout(() => {
+          document.documentElement.classList.remove("home-loading");
+          pageLoader.remove();
+        }, prefersReducedMotion ? 1 : 300);
+      }, prefersReducedMotion ? 0 : 150);
+    }, remainingMinimumTime);
+  };
+
+  animationFrame = requestAnimationFrame(animateProgress);
+  if (document.readyState === "complete") finishLoading();
+  else window.addEventListener("load", finishLoading, { once: true });
+}
+
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 function updateHeaderOnScroll() {
