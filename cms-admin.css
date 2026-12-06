@@ -7,6 +7,22 @@
 }
 
 * { box-sizing: border-box; }
+.material-symbols-outlined {
+  display: inline-block;
+  font-family: "Material Symbols Outlined";
+  font-size: 1.25em;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "ROND" 100;
+}
 body { margin: 0; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }

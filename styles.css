@@ -18,6 +18,23 @@
   src: url("assets/fonts/syne-variable-latin.woff2") format("woff2");
 }
 
+.material-symbols-outlined {
+  display: inline-block;
+  font-family: "Material Symbols Outlined";
+  font-size: 1.25em;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "ROND" 100;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
@@ -269,6 +286,10 @@ img { display: block; width: 100%; }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 @keyframes hero-zoom { from { transform: scale(1.07); } to { transform: scale(1); } }
+@media (max-width: 1100px) and (min-width: 801px) {
+  .contact-grid { gap: 3rem; }
+  .contact h2 { font-size: clamp(3.2rem, 7vw, 6rem); }
+}
 @media (max-width: 800px) {
   .site-header { min-height: 4.8rem; }
   body.menu-open .site-header { background: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
