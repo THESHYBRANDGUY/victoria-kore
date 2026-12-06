@@ -6,7 +6,7 @@ The site has dedicated pages for the bio, music, watch, gallery, events, and con
 
 ## Updating the site
 
-- Update the artist biography in `bio.html`, music titles and links in `music.html`, and event details and map location in `events.html` as they are confirmed.
+- Edit the marked page copy, photos, and artwork in the site editor at `/admin.html`; the HTML files remain the fallback content and define the page layouts.
 - Replace any placeholder social profile links with Victoria Ko’re’s official profiles.
 - Replace the illustrative images in `assets/images/` with official press and performance photos, keeping the filenames or updating their paths in the HTML pages and `styles.css`.
 - YouTube video previews load on hover or keyboard focus. To change the videos, update each `.video-card` `data-video-id`, thumbnail, title, and `Watch video` URL in `index.html` and `watch.html`.
@@ -17,18 +17,20 @@ The site has dedicated pages for the bio, music, watch, gallery, events, and con
 
 The artist biography is based on the details supplied for Victoria Ko’re. Some bundled photos and video are illustrative placeholders.
 
-## Booking enquiry backend (Supabase)
+## Supabase setup
 
-The booking forms on the home and contact pages can save enquiries to Supabase. The database table keeps the name, email, phone, message, submission time, and a follow-up status. The public website can submit enquiries but cannot read them; review and update them in the Supabase dashboard under **Table Editor → contact_inquiries**. Statuses are `new`, `contacted`, `booked`, and `closed`.
+The booking forms save enquiries to Supabase. The public website can submit enquiries but cannot read them; review and update them in **Table Editor → `contact_inquiries`**. Statuses are `new`, `contacted`, `booked`, and `closed`.
 
-### Set it up
+The content editor at `/admin.html` lets the site admin update the marked text and image fields across the home, bio, music, watch, gallery, events, and contact pages. Image uploads are stored in the public `site-media` bucket so the public site can display them. Content changes publish immediately; the site layout and any fields not marked for editing remain in the HTML/CSS.
 
-1. Create a Supabase project at [supabase.com](https://supabase.com/) and open its **SQL Editor**.
-2. Run the SQL in `supabase/migrations/20261206000000_contact_inquiries.sql`.
-3. In **Project Settings → API**, copy the project URL and the public anon/publishable key. Never use a `service_role` or secret key in this website.
-4. Put those two public values in `supabase-config.js`, replacing the placeholders.
-5. Serve the website over HTTP (for example, with VS Code Live Server) and submit a test booking. Confirm it appears in the Supabase `contact_inquiries` table.
+### Configure the project
 
-Until Supabase is configured, the forms retain their email-app fallback. With Supabase configured, successful submissions are stored in the dashboard; email notifications are not sent automatically. The rest of the site content is still maintained in its HTML files and is not yet loaded from the database.
+1. In Supabase, run both SQL files from `supabase/migrations/` in the **SQL Editor** (contact enquiries first, then site CMS).
+2. In **Authentication → Users**, create the one admin account you will use for the editor. Disable public sign-ups in the Supabase Auth settings.
+3. In the SQL Editor, promote that account by running the commented `update auth.users` statement at the bottom of `20261206004300_site_cms.sql`, replacing `admin@example.com` with the admin account’s email. Then sign in again so the new admin role is included in its session.
+4. In **Project Settings → API**, copy the project URL and public anon/publishable key into `supabase-config.js`. Never put a `service_role` or secret key in website files.
+5. Deploy the site files together and serve them over HTTP/HTTPS. Sign in at `/admin.html`, select a page, edit fields or upload an image, then save. Test a public page and the contact form.
+
+Until Supabase is configured, the booking forms retain their email-app fallback. Email notifications are not sent automatically. The `site-media` bucket is public because the website needs to display its images; do not upload private files.
 
 The public form can accept anonymous submissions, but this starter does not include rate limiting or CAPTCHA. Add a Supabase Edge Function with spam protection before the site receives significant public traffic.

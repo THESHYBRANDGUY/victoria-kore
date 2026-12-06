@@ -11,15 +11,18 @@
     <title>Contact — Victoria Ko’re</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="supabase-config.js" defer></script>
+    <script src="cms.js" defer></script>
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body data-cms-page="contact">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="top">
       <a class="wordmark" href="index.html" aria-label="Victoria Ko’re home"
         ><img
           src="assets/images/Victoria_Kore_Logo_white.png"
           alt="Victoria Ko’re"
+          data-cms-image="global.logo"
+          data-cms-label="Site logo"
       /></a>
       <button
         class="menu-toggle"
@@ -39,13 +42,13 @@
     </header>
 
     <main id="main">
-      <section class="page-hero page-hero-contact" aria-labelledby="page-title">
+      <section class="page-hero page-hero-contact" aria-labelledby="page-title" data-cms-image="contact.hero.background" data-cms-image-type="background" data-cms-label="Contact hero background" data-cms-default="assets/images/Kore_contact.png">
         <div class="page-hero-copy">
           <div class="section-kicker">
-            <span>06</span><span>Bookings, ministry &amp; partnerships</span>
+            <span>06</span><span data-cms-text="contact.hero.kicker" data-cms-label="Contact hero kicker">Bookings, ministry &amp; partnerships</span>
           </div>
-          <h1 id="page-title">Let’s praise<br /><em>God together.</em></h1>
-          <p>
+          <h1 id="page-title"><span data-cms-text="contact.hero.title-first" data-cms-label="Contact title (first line)">Let’s praise</span><br /><em data-cms-text="contact.hero.title-emphasis" data-cms-label="Contact title emphasis">God together.</em></h1>
+          <p data-cms-text="contact.hero.description" data-cms-label="Contact hero description">
             Reach Victoria Ko’re Music for church invitations, event bookings,
             partnerships, and collaborations.
           </p>
@@ -57,17 +60,17 @@
         aria-labelledby="contact-title"
       >
         <div class="section-kicker">
-          <span>Get in touch. We’d love to hear from you</span>
+          <span data-cms-text="contact.form.kicker" data-cms-label="Contact section kicker">Get in touch. We’d love to hear from you</span>
         </div>
         <div class="contact-grid">
           <div class="contact-copy">
-            <h2 id="contact-title">Start a<br /><em>conversation.</em></h2>
-            <p>
+            <h2 id="contact-title"><span data-cms-text="contact.section.title-first" data-cms-label="Contact section heading (first line)">Start a</span><br /><em data-cms-text="contact.section.title-emphasis" data-cms-label="Contact section heading emphasis">conversation.</em></h2>
+            <p data-cms-text="contact.section.description" data-cms-label="Contact section description">
               Send an enquiry about a church ministration, concert, community
               partnership, or music collaboration.
             </p>
-            <a class="contact-email" href="mailto:victoriakoremusic@gmail.com"
-              >victoriakoremusic@gmail.com<span aria-hidden="true">↗</span></a
+            <a class="contact-email" href="mailto:victoriakoremusic@gmail.com" data-cms-link="global.contact-email" data-cms-label="Contact email link"
+              ><span data-cms-text="global.contact-email-text" data-cms-label="Contact email address">victoriakoremusic@gmail.com</span><span aria-hidden="true">↗</span></a
             >
             <p class="page-note">Victoria Ko’re Music · Lagos, Nigeria</p>
           </div>
@@ -142,8 +145,10 @@
             ><img
               src="assets/images/Victoria_Kore_Logo_white.png"
               alt="Victoria Ko’re"
+              data-cms-image="global.logo"
+              data-cms-label="Site logo"
           /></a>
-          <p>Worship, healing, hope, and transformation.</p>
+          <p data-cms-text="global.footer.tagline" data-cms-label="Footer tagline">Worship, healing, hope, and transformation.</p>
         </div>
         <div class="footer-column">
           <h2>Explore</h2>
@@ -222,8 +227,8 @@
           <h2>Bookings</h2>
           <a href="contact.html"
             >Make an enquiry <span aria-hidden="true">↗</span></a
-          ><a href="mailto:victoriakoremusic@gmail.com"
-            >victoriakoremusic@gmail.com</a
+          ><a href="mailto:victoriakoremusic@gmail.com" data-cms-link="global.contact-email" data-cms-label="Contact email link"
+            ><span data-cms-text="global.contact-email-text" data-cms-label="Contact email address">victoriakoremusic@gmail.com</span></a
           >
         </div>
       </div>

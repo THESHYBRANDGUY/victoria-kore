@@ -10,15 +10,19 @@
     />
     <title>Music — Victoria Ko’re</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="supabase-config.js" defer></script>
+    <script src="cms.js" defer></script>
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body data-cms-page="music">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="top">
       <a class="wordmark" href="index.html" aria-label="Victoria Ko’re home"
         ><img
           src="assets/images/Victoria_Kore_Logo_white.png"
           alt="Victoria Ko’re"
+          data-cms-image="global.logo"
+          data-cms-label="Site logo"
       /></a>
       <button
         class="menu-toggle"
@@ -38,13 +42,13 @@
     </header>
 
     <main id="main">
-      <section class="page-hero page-hero-music" aria-labelledby="page-title">
+      <section class="page-hero page-hero-music" aria-labelledby="page-title" data-cms-image="music.hero.background" data-cms-image-type="background" data-cms-label="Music hero background" data-cms-default="assets/images/Kore_Music.png">
         <div class="page-hero-copy">
           <div class="section-kicker">
             <span>02</span><span>Victoria Kore Music</span>
           </div>
-          <h1 id="page-title">Songs of<br /><em>worship.</em></h1>
-          <p>
+          <h1 id="page-title"><span data-cms-text="music.hero.title-first" data-cms-label="Music hero title (first line)">Songs of</span><br /><em data-cms-text="music.hero.title-emphasis" data-cms-label="Music hero title (emphasis)">worship.</em></h1>
+          <p data-cms-text="music.hero.description" data-cms-label="Music hero description">
             From “Your goodness” and “Polongo” to the powerful praise expression
             “Unscripted Worship,” explore the music of Victoria Ko’re.
           </p>
@@ -56,19 +60,19 @@
         aria-labelledby="releases-title"
       >
         <div class="page-inner">
-          <p class="eyebrow">Released music</p>
+          <p class="eyebrow" data-cms-text="music.releases.eyebrow" data-cms-label="Releases introduction">Released music</p>
           <h2 class="page-section-title" id="releases-title">
-            Praise for every<br /><em>season.</em>
+            <span data-cms-text="music.releases.title-first" data-cms-label="Releases heading (first line)">Praise for every</span><br /><em data-cms-text="music.releases.title-emphasis" data-cms-label="Releases heading (emphasis)">season.</em>
           </h2>
-          <p class="page-intro">
+          <p class="page-intro" data-cms-text="music.releases.description" data-cms-label="Releases description">
             These released works are available across music streaming platforms.
             Choose a service to find each song.
           </p>
           <div class="track-grid">
             <article class="track-card">
               <p class="eyebrow">Victoria Kore Music</p>
-              <h2>Your goodness”</h2>
-              <p>Find “Your goodness” on your preferred streaming platform.</p>
+              <h2 data-cms-text="music.track-1.title" data-cms-label="First track title">Your goodness”</h2>
+              <p data-cms-text="music.track-1.description" data-cms-label="First track description">Find “Your goodness” on your preferred streaming platform.</p>
               <div class="platform-links" aria-label="Find My Joy">
                 <a
                   href="https://www.youtube.com/results?search_query=Victoria+Ko%27re+My+Joy"
@@ -107,8 +111,8 @@
             </article>
             <article class="track-card">
               <p class="eyebrow">Victoria Kore Music</p>
-              <h2>Polongo</h2>
-              <p>Find “Polongo” on your preferred streaming platform.</p>
+              <h2 data-cms-text="music.track-2.title" data-cms-label="Second track title">Polongo</h2>
+              <p data-cms-text="music.track-2.description" data-cms-label="Second track description">Find “Polongo” on your preferred streaming platform.</p>
               <div class="platform-links" aria-label="Find Iyanu">
                 <a
                   href="https://www.youtube.com/results?search_query=Victoria+Ko%27re+Iyanu"
@@ -147,8 +151,8 @@
             </article>
             <article class="track-card">
               <p class="eyebrow">Worship expression</p>
-              <h2>Unscripted Worship</h2>
-              <p>
+              <h2 data-cms-text="music.track-3.title" data-cms-label="Third track title">Unscripted Worship</h2>
+              <p data-cms-text="music.track-3.description" data-cms-label="Third track description">
                 A powerful worship expression showcasing Victoria’s artistry.
               </p>
               <div class="platform-links" aria-label="Find Unscripted Worship">
@@ -208,8 +212,10 @@
             ><img
               src="assets/images/Victoria_Kore_Logo_white.png"
               alt="Victoria Ko’re"
+              data-cms-image="global.logo"
+              data-cms-label="Site logo"
           /></a>
-          <p>Worship, healing, hope, and transformation.</p>
+          <p data-cms-text="global.footer.tagline" data-cms-label="Footer tagline">Worship, healing, hope, and transformation.</p>
         </div>
         <div class="footer-column">
           <h2>Explore</h2>
@@ -288,8 +294,8 @@
           <h2>Bookings</h2>
           <a href="contact.html"
             >Make an enquiry <span aria-hidden="true">↗</span></a
-          ><a href="mailto:victoriakoremusic@gmail.com"
-            >victoriakoremusic@gmail.com</a
+          ><a href="mailto:victoriakoremusic@gmail.com" data-cms-link="global.contact-email" data-cms-label="Contact email link"
+            ><span data-cms-text="global.contact-email-text" data-cms-label="Contact email address">victoriakoremusic@gmail.com</span></a
           >
         </div>
       </div>

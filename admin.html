@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Site content — Victoria Ko’re</title>
+    <link rel="stylesheet" href="cms-admin.css" />
+    <script src="supabase-config.js" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <p class="admin-kicker">Victoria Ko’re Music</p>
+          <h1>Site content</h1>
+        </div>
+        <a class="admin-home-link" href="index.html">View website ↗</a>
+      </header>
+
+      <section class="admin-card" id="login-panel">
+        <h2>Admin sign in</h2>
+        <p>Sign in with the account authorized to manage this website.</p>
+        <form id="login-form">
+          <label for="admin-email">Email address</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required />
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          <button type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section class="admin-card" id="editor-panel" hidden>
+        <div class="editor-heading">
+          <div>
+            <h2>Edit website content</h2>
+            <p>Changes are published immediately when you save.</p>
+          </div>
+          <button class="button-secondary" id="sign-out" type="button">Sign out</button>
+        </div>
+        <label for="page-select">Choose a page</label>
+        <select id="page-select"></select>
+        <div id="field-list" class="field-list"></div>
+        <div class="editor-actions">
+          <p id="editor-status" role="status" aria-live="polite"></p>
+          <button id="save-content" type="button">Save page</button>
+        </div>
+      </section>
+      <p class="admin-message" id="admin-message" role="status" aria-live="polite"></p>
+      <p class="admin-footnote">For safety, only use this page over HTTPS or on your trusted local development server.</p>
+    </main>
+  </body>
+</html>

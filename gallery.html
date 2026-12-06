@@ -10,15 +10,19 @@
     />
     <title>Gallery — Victoria Ko’re</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="supabase-config.js" defer></script>
+    <script src="cms.js" defer></script>
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body data-cms-page="gallery">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="top">
       <a class="wordmark" href="index.html" aria-label="Victoria Ko’re home"
         ><img
           src="assets/images/Victoria_Kore_Logo_white.png"
           alt="Victoria Ko’re"
+          data-cms-image="global.logo"
+          data-cms-label="Site logo"
       /></a>
       <button
         class="menu-toggle"
@@ -38,13 +42,13 @@
     </header>
 
     <main id="main">
-      <section class="page-hero page-hero-gallery" aria-labelledby="page-title">
+      <section class="page-hero page-hero-gallery" aria-labelledby="page-title" data-cms-image="gallery.hero.background" data-cms-image-type="background" data-cms-label="Gallery hero background" data-cms-default="assets/images/kore_gallery.png">
         <div class="page-hero-copy">
           <div class="section-kicker">
-            <span>04</span><span>Between the songs</span>
+            <span>04</span><span data-cms-text="gallery.hero.kicker" data-cms-label="Gallery hero kicker">Between the songs</span>
           </div>
-          <h1 id="page-title">The moments<br />behind the <em>music.</em></h1>
-          <p>
+          <h1 id="page-title"><span data-cms-text="gallery.hero.title-first" data-cms-label="Gallery title (first line)">The moments</span><br /><span data-cms-text="gallery.hero.title-second" data-cms-label="Gallery title (second line)">behind the</span> <em data-cms-text="gallery.hero.title-emphasis" data-cms-label="Gallery title emphasis">music.</em></h1>
+          <p data-cms-text="gallery.hero.description" data-cms-label="Gallery hero description">
             A growing collection of praise gatherings, worship, and live moments
             from Victoria Ko’re Music.
           </p>
@@ -56,8 +60,8 @@
         aria-labelledby="gallery-title"
       >
         <div class="page-inner">
-          <h2 class="page-section-title" id="gallery-title">Gallery</h2>
-          <p class="page-intro">
+          <h2 class="page-section-title" id="gallery-title" data-cms-text="gallery.section.title" data-cms-label="Gallery section heading">Gallery</h2>
+          <p class="page-intro" data-cms-text="gallery.section.description" data-cms-label="Gallery introduction">
             A collection of photos from Victoria Ko’re’s worship, performances,
             and ministry.
           </p>
@@ -71,8 +75,12 @@
               <img
                 src="assets/images/Gallery/Kore-103.png"
                 alt="Victoria Ko’re gallery photo Kore-103"
+                data-cms-image="gallery.photo-01"
+                data-cms-label="Gallery photo 1"
+                data-cms-alt="gallery.photo-01-alt"
+                data-cms-alt-label="Gallery photo 1 alt text"
                 loading="lazy"
-              /><span>01 — Kore-103</span>
+              /><span data-cms-text="gallery.photo-01-caption" data-cms-label="Gallery photo 1 caption">01 — Kore-103</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -83,8 +91,12 @@
               <img
                 src="assets/images/Gallery/Kore-163.png"
                 alt="Victoria Ko’re gallery photo Kore-163"
+                data-cms-image="gallery.photo-02"
+                data-cms-label="Gallery photo 2"
+                data-cms-alt="gallery.photo-02-alt"
+                data-cms-alt-label="Gallery photo 2 alt text"
                 loading="lazy"
-              /><span>02 — Kore-163</span>
+              /><span data-cms-text="gallery.photo-02-caption" data-cms-label="Gallery photo 2 caption">02 — Kore-163</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -95,8 +107,12 @@
               <img
                 src="assets/images/Gallery/Kore-204.png"
                 alt="Victoria Ko’re gallery photo Kore-204"
+                data-cms-image="gallery.photo-03"
+                data-cms-label="Gallery photo 3"
+                data-cms-alt="gallery.photo-03-alt"
+                data-cms-alt-label="Gallery photo 3 alt text"
                 loading="lazy"
-              /><span>03 — Kore-204</span>
+              /><span data-cms-text="gallery.photo-03-caption" data-cms-label="Gallery photo 3 caption">03 — Kore-204</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -107,8 +123,12 @@
               <img
                 src="assets/images/Gallery/Kore-225.png"
                 alt="Victoria Ko’re gallery photo Kore-225"
+                data-cms-image="gallery.photo-04"
+                data-cms-label="Gallery photo 4"
+                data-cms-alt="gallery.photo-04-alt"
+                data-cms-alt-label="Gallery photo 4 alt text"
                 loading="lazy"
-              /><span>04 — Kore-225</span>
+              /><span data-cms-text="gallery.photo-04-caption" data-cms-label="Gallery photo 4 caption">04 — Kore-225</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -119,8 +139,12 @@
               <img
                 src="assets/images/Gallery/Kore-227.png"
                 alt="Victoria Ko’re gallery photo Kore-227"
+                data-cms-image="gallery.photo-05"
+                data-cms-label="Gallery photo 5"
+                data-cms-alt="gallery.photo-05-alt"
+                data-cms-alt-label="Gallery photo 5 alt text"
                 loading="lazy"
-              /><span>05 — Kore-227</span>
+              /><span data-cms-text="gallery.photo-05-caption" data-cms-label="Gallery photo 5 caption">05 — Kore-227</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -131,8 +155,12 @@
               <img
                 src="assets/images/Gallery/Kore-228.png"
                 alt="Victoria Ko’re gallery photo Kore-228"
+                data-cms-image="gallery.photo-06"
+                data-cms-label="Gallery photo 6"
+                data-cms-alt="gallery.photo-06-alt"
+                data-cms-alt-label="Gallery photo 6 alt text"
                 loading="lazy"
-              /><span>06 — Kore-228</span>
+              /><span data-cms-text="gallery.photo-06-caption" data-cms-label="Gallery photo 6 caption">06 — Kore-228</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -143,8 +171,12 @@
               <img
                 src="assets/images/Gallery/Kore-262.png"
                 alt="Victoria Ko’re gallery photo Kore-262"
+                data-cms-image="gallery.photo-07"
+                data-cms-label="Gallery photo 7"
+                data-cms-alt="gallery.photo-07-alt"
+                data-cms-alt-label="Gallery photo 7 alt text"
                 loading="lazy"
-              /><span>07 — Kore-262</span>
+              /><span data-cms-text="gallery.photo-07-caption" data-cms-label="Gallery photo 7 caption">07 — Kore-262</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -155,8 +187,12 @@
               <img
                 src="assets/images/Gallery/Kore-274.png"
                 alt="Victoria Ko’re gallery photo Kore-274"
+                data-cms-image="gallery.photo-08"
+                data-cms-label="Gallery photo 8"
+                data-cms-alt="gallery.photo-08-alt"
+                data-cms-alt-label="Gallery photo 8 alt text"
                 loading="lazy"
-              /><span>08 — Kore-274</span>
+              /><span data-cms-text="gallery.photo-08-caption" data-cms-label="Gallery photo 8 caption">08 — Kore-274</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -167,8 +203,12 @@
               <img
                 src="assets/images/Gallery/Kore-277.png"
                 alt="Victoria Ko’re gallery photo Kore-277"
+                data-cms-image="gallery.photo-09"
+                data-cms-label="Gallery photo 9"
+                data-cms-alt="gallery.photo-09-alt"
+                data-cms-alt-label="Gallery photo 9 alt text"
                 loading="lazy"
-              /><span>09 — Kore-277</span>
+              /><span data-cms-text="gallery.photo-09-caption" data-cms-label="Gallery photo 9 caption">09 — Kore-277</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -179,8 +219,12 @@
               <img
                 src="assets/images/Gallery/Kore-279.png"
                 alt="Victoria Ko’re gallery photo Kore-279"
+                data-cms-image="gallery.photo-10"
+                data-cms-label="Gallery photo 10"
+                data-cms-alt="gallery.photo-10-alt"
+                data-cms-alt-label="Gallery photo 10 alt text"
                 loading="lazy"
-              /><span>10 — Kore-279</span>
+              /><span data-cms-text="gallery.photo-10-caption" data-cms-label="Gallery photo 10 caption">10 — Kore-279</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -191,8 +235,12 @@
               <img
                 src="assets/images/Gallery/Kore-282.png"
                 alt="Victoria Ko’re gallery photo Kore-282"
+                data-cms-image="gallery.photo-11"
+                data-cms-label="Gallery photo 11"
+                data-cms-alt="gallery.photo-11-alt"
+                data-cms-alt-label="Gallery photo 11 alt text"
                 loading="lazy"
-              /><span>11 — Kore-282</span>
+              /><span data-cms-text="gallery.photo-11-caption" data-cms-label="Gallery photo 11 caption">11 — Kore-282</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -203,8 +251,12 @@
               <img
                 src="assets/images/Gallery/Kore-286.png"
                 alt="Victoria Ko’re gallery photo Kore-286"
+                data-cms-image="gallery.photo-12"
+                data-cms-label="Gallery photo 12"
+                data-cms-alt="gallery.photo-12-alt"
+                data-cms-alt-label="Gallery photo 12 alt text"
                 loading="lazy"
-              /><span>12 — Kore-286</span>
+              /><span data-cms-text="gallery.photo-12-caption" data-cms-label="Gallery photo 12 caption">12 — Kore-286</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -215,8 +267,12 @@
               <img
                 src="assets/images/Gallery/Kore-288 2.png"
                 alt="Victoria Ko’re gallery photo Kore-288 2"
+                data-cms-image="gallery.photo-13"
+                data-cms-label="Gallery photo 13"
+                data-cms-alt="gallery.photo-13-alt"
+                data-cms-alt-label="Gallery photo 13 alt text"
                 loading="lazy"
-              /><span>13 — Kore-288 2</span>
+              /><span data-cms-text="gallery.photo-13-caption" data-cms-label="Gallery photo 13 caption">13 — Kore-288 2</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -227,8 +283,12 @@
               <img
                 src="assets/images/Gallery/Kore-288.png"
                 alt="Victoria Ko’re gallery photo Kore-288"
+                data-cms-image="gallery.photo-14"
+                data-cms-label="Gallery photo 14"
+                data-cms-alt="gallery.photo-14-alt"
+                data-cms-alt-label="Gallery photo 14 alt text"
                 loading="lazy"
-              /><span>14 — Kore-288</span>
+              /><span data-cms-text="gallery.photo-14-caption" data-cms-label="Gallery photo 14 caption">14 — Kore-288</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -239,8 +299,12 @@
               <img
                 src="assets/images/Gallery/Kore-306.png"
                 alt="Victoria Ko’re gallery photo Kore-306"
+                data-cms-image="gallery.photo-15"
+                data-cms-label="Gallery photo 15"
+                data-cms-alt="gallery.photo-15-alt"
+                data-cms-alt-label="Gallery photo 15 alt text"
                 loading="lazy"
-              /><span>15 — Kore-306</span>
+              /><span data-cms-text="gallery.photo-15-caption" data-cms-label="Gallery photo 15 caption">15 — Kore-306</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -251,8 +315,12 @@
               <img
                 src="assets/images/Gallery/Kore-308.png"
                 alt="Victoria Ko’re gallery photo Kore-308"
+                data-cms-image="gallery.photo-16"
+                data-cms-label="Gallery photo 16"
+                data-cms-alt="gallery.photo-16-alt"
+                data-cms-alt-label="Gallery photo 16 alt text"
                 loading="lazy"
-              /><span>16 — Kore-308</span>
+              /><span data-cms-text="gallery.photo-16-caption" data-cms-label="Gallery photo 16 caption">16 — Kore-308</span>
             </button>
             <button
               class="gallery-item reveal"
@@ -263,11 +331,15 @@
               <img
                 src="assets/images/Gallery/Kore-311.png"
                 alt="Victoria Ko’re gallery photo Kore-311"
+                data-cms-image="gallery.photo-17"
+                data-cms-label="Gallery photo 17"
+                data-cms-alt="gallery.photo-17-alt"
+                data-cms-alt-label="Gallery photo 17 alt text"
                 loading="lazy"
-              /><span>17 — Kore-311</span>
+              /><span data-cms-text="gallery.photo-17-caption" data-cms-label="Gallery photo 17 caption">17 — Kore-311</span>
             </button>
           </div>
-          <p class="page-note">
+          <p class="page-note" data-cms-text="gallery.section.note" data-cms-label="Gallery note">
             Select any image to view it full size.
           </p>
         </div>
@@ -289,8 +361,10 @@
             ><img
               src="assets/images/Victoria_Kore_Logo_white.png"
               alt="Victoria Ko’re"
+              data-cms-image="global.logo"
+              data-cms-label="Site logo"
           /></a>
-          <p>Worship, healing, hope, and transformation.</p>
+          <p data-cms-text="global.footer.tagline" data-cms-label="Footer tagline">Worship, healing, hope, and transformation.</p>
         </div>
         <div class="footer-column">
           <h2>Explore</h2>
@@ -369,8 +443,8 @@
           <h2>Bookings</h2>
           <a href="contact.html"
             >Make an enquiry <span aria-hidden="true">↗</span></a
-          ><a href="mailto:victoriakoremusic@gmail.com"
-            >victoriakoremusic@gmail.com</a
+          ><a href="mailto:victoriakoremusic@gmail.com" data-cms-link="global.contact-email" data-cms-label="Contact email link"
+            ><span data-cms-text="global.contact-email-text" data-cms-label="Contact email address">victoriakoremusic@gmail.com</span></a
           >
         </div>
       </div>

@@ -102,8 +102,7 @@ if (contactForm) {
   const contactEmail = document.querySelector(".contact-email");
   if (!contactEmail) throw new Error("The contact form requires a contact email link.");
 
-  const contactEmailAddress = contactEmail.getAttribute("href");
-  if (!contactEmailAddress?.startsWith("mailto:")) {
+  if (!contactEmail.getAttribute("href")?.startsWith("mailto:")) {
     throw new Error("The contact email link must use a mailto URL.");
   }
 
@@ -119,10 +118,16 @@ if (contactForm) {
     if (!config?.url || !config.anonKey ||
         config.url.includes("YOUR_PROJECT_ID") ||
         config.anonKey.includes("YOUR_SUPABASE_PUBLIC_ANON_KEY")) {
+      const currentContactEmail = contactEmail.getAttribute("href");
+      if (!currentContactEmail?.startsWith("mailto:")) {
+        console.error("Could not open the contact email app: the contact email link is invalid.");
+        formStatus.textContent = "The contact email link is not configured correctly. Please contact Victoria Ko’re Music another way.";
+        return;
+      }
       const subject = `Victoria Ko’re enquiry from ${data.get("name")}`;
       const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\n\n${data.get("message")}`;
       formStatus.textContent = "The online form is not connected yet. Opening your email app instead…";
-      window.location.href = `${contactEmailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `${currentContactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       return;
     }
 

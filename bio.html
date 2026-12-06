@@ -10,13 +10,15 @@
     />
     <title>Bio — Victoria Ko’re</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="supabase-config.js" defer></script>
+    <script src="cms.js" defer></script>
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body data-cms-page="bio">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="top">
       <a class="wordmark" href="index.html" aria-label="Victoria Ko’re home">
-        <img src="assets/images/Victoria_Kore_Logo_white.png" alt="Victoria Ko’re" />
+        <img src="assets/images/Victoria_Kore_Logo_white.png" alt="Victoria Ko’re" data-cms-image="global.logo" data-cms-label="Site logo" />
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
         <span></span><span></span>
@@ -33,26 +35,26 @@
     </header>
 
     <main id="main">
-      <section class="page-hero page-hero-bio" aria-labelledby="page-title">
+      <section class="page-hero page-hero-bio" aria-labelledby="page-title" data-cms-image="bio.hero.background" data-cms-image-type="background" data-cms-label="Bio hero background" data-cms-default="assets/images/Kore_bio.png">
         <div class="page-hero-copy">
           <div class="section-kicker"><span>01</span><span>Victoria Kore Music</span></div>
-          <h1 id="page-title">Victoria<br />Ko’re</h1>
-          <p>Oluwakorede Aderonke Adesanya is a gospel minister using music as a tool for worship, healing, hope, and transformation.</p>
+          <h1 id="page-title"><span data-cms-text="bio.hero.title-first" data-cms-label="Bio hero title (first line)">Victoria</span><br /><span data-cms-text="bio.hero.title-second" data-cms-label="Bio hero title (second line)">Ko’re</span></h1>
+          <p data-cms-text="bio.hero.description" data-cms-label="Bio hero description">Oluwakorede Aderonke Adesanya is a gospel minister using music as a tool for worship, healing, hope, and transformation.</p>
         </div>
       </section>
 
       <section class="page-section page-section-light">
         <div class="page-inner">
-          <p class="eyebrow">The woman behind the ministry</p>
-          <h2 class="page-section-title">A life grounded in<br /><em>worship and praise.</em></h2>
+          <p class="eyebrow" data-cms-text="bio.story.eyebrow" data-cms-label="Story section introduction">The woman behind the ministry</p>
+          <h2 class="page-section-title"><span data-cms-text="bio.story.title-first" data-cms-label="Story heading (first line)">A life grounded in</span><br /><em data-cms-text="bio.story.title-emphasis" data-cms-label="Story heading (emphasis)">worship and praise.</em></h2>
           <div class="story-copy">
-            <p>Popularly known by her stage name, Victoria Ko’re, Oluwakorede Aderonke Adesanya is a passionate gospel minister committed to drawing people closer to God through music. Her ministry, Victoria Kore Music, creates authentic praise experiences centred on worship, healing, hope, and transformation.</p>
-            <p>Her ministry has impacted individuals in notable churches, including The Elevation Church, RCCG, and Four Square Gospel Church, as well as communities and digital audiences. Through Instagram Live and YouTube Live recordings, Victoria shares praise experiences with people wherever they are.</p>
-            <p>Her released music includes “My Joy,” “Iyanu,” and “Unscripted Worship,” a powerful worship expression that showcases her artistry. These works are available on music streaming platforms.</p>
-            <p>Victoria has shared the stage with gospel music icons Tope Alabi, Bidemi Olaoba, Adeyinka Alaseyori, Shola Allyson, Moses Bliss, and many others.</p>
-            <p>Beyond music, she is a Computer Science graduate of Lagos State Polytechnic and an IT professional at News Central TV, a leading media company in Lagos, Nigeria.</p>
-            <p>Victoria is also the host of HEPHZIBAH Street Praise. Its first edition welcomed more than 1,000 people, with medical professionals offering free check-ups and partner institutions taking part in community-focused CSR programs.</p>
-            <p>Victoria Ko’re Live in Concert 1.0 is the next phase of this vision: a professionally produced praise and live-recording experience designed to inspire entrepreneurs, CEOs, business leaders, young people, and other talented individuals in society.</p>
+            <p data-cms-text="bio.story.paragraph-1" data-cms-label="Biography paragraph 1">Popularly known by her stage name, Victoria Ko’re, Oluwakorede Aderonke Adesanya is a passionate gospel minister committed to drawing people closer to God through music. Her ministry, Victoria Kore Music, creates authentic praise experiences centred on worship, healing, hope, and transformation.</p>
+            <p data-cms-text="bio.story.paragraph-2" data-cms-label="Biography paragraph 2">Her ministry has impacted individuals in notable churches, including The Elevation Church, RCCG, and Four Square Gospel Church, as well as communities and digital audiences. Through Instagram Live and YouTube Live recordings, Victoria shares praise experiences with people wherever they are.</p>
+            <p data-cms-text="bio.story.paragraph-3" data-cms-label="Biography paragraph 3">Her released music includes “My Joy,” “Iyanu,” and “Unscripted Worship,” a powerful worship expression that showcases her artistry. These works are available on music streaming platforms.</p>
+            <p data-cms-text="bio.story.paragraph-4" data-cms-label="Biography paragraph 4">Victoria has shared the stage with gospel music icons Tope Alabi, Bidemi Olaoba, Adeyinka Alaseyori, Shola Allyson, Moses Bliss, and many others.</p>
+            <p data-cms-text="bio.story.paragraph-5" data-cms-label="Biography paragraph 5">Beyond music, she is a Computer Science graduate of Lagos State Polytechnic and an IT professional at News Central TV, a leading media company in Lagos, Nigeria.</p>
+            <p data-cms-text="bio.story.paragraph-6" data-cms-label="Biography paragraph 6">Victoria is also the host of HEPHZIBAH Street Praise. Its first edition welcomed more than 1,000 people, with medical professionals offering free check-ups and partner institutions taking part in community-focused CSR programs.</p>
+            <p data-cms-text="bio.story.paragraph-7" data-cms-label="Biography paragraph 7">Victoria Ko’re Live in Concert 1.0 is the next phase of this vision: a professionally produced praise and live-recording experience designed to inspire entrepreneurs, CEOs, business leaders, young people, and other talented individuals in society.</p>
           </div>
           <a class="arrow-link" href="contact.html">Connect with Victoria <span aria-hidden="true">↗</span></a>
         </div>
@@ -63,16 +65,16 @@
           <div class="section-kicker"><span>Her work</span><span>Faith in action</span></div>
           <div class="fact-grid">
             <article class="fact-card">
-              <strong>Music ministry</strong>
-              <p>Praise and worship experiences created to encourage healing, hope, and a closer walk with God.</p>
+              <strong data-cms-text="bio.fact-1.title" data-cms-label="First highlight title">Music ministry</strong>
+              <p data-cms-text="bio.fact-1.description" data-cms-label="First highlight description">Praise and worship experiences created to encourage healing, hope, and a closer walk with God.</p>
             </article>
             <article class="fact-card">
-              <strong>Street praise</strong>
-              <p>HEPHZIBAH Street Praise brought more than 1,000 people together in its first edition.</p>
+              <strong data-cms-text="bio.fact-2.title" data-cms-label="Second highlight title">Street praise</strong>
+              <p data-cms-text="bio.fact-2.description" data-cms-label="Second highlight description">HEPHZIBAH Street Praise brought more than 1,000 people together in its first edition.</p>
             </article>
             <article class="fact-card">
-              <strong>Live in Concert 1.0</strong>
-              <p>A new praise and live-recording vision for the next generation of leaders and creatives.</p>
+              <strong data-cms-text="bio.fact-3.title" data-cms-label="Third highlight title">Live in Concert 1.0</strong>
+              <p data-cms-text="bio.fact-3.description" data-cms-label="Third highlight description">A new praise and live-recording vision for the next generation of leaders and creatives.</p>
             </article>
           </div>
         </div>
@@ -82,8 +84,8 @@
     <footer class="site-footer">
       <div class="footer-main">
         <div class="footer-brand">
-          <a class="wordmark" href="index.html" aria-label="Victoria Ko’re home"><img src="assets/images/Victoria_Kore_Logo_white.png" alt="Victoria Ko’re" /></a>
-          <p>Worship, healing, hope, and transformation.</p>
+          <a class="wordmark" href="index.html" aria-label="Victoria Ko’re home"><img src="assets/images/Victoria_Kore_Logo_white.png" alt="Victoria Ko’re" data-cms-image="global.logo" data-cms-label="Site logo" /></a>
+          <p data-cms-text="global.footer.tagline" data-cms-label="Footer tagline">Worship, healing, hope, and transformation.</p>
         </div>
         <div class="footer-column">
           <h2>Explore</h2>
@@ -104,7 +106,7 @@
         <div class="footer-column footer-bookings">
           <h2>Bookings</h2>
           <a href="contact.html">Make an enquiry <span aria-hidden="true">↗</span></a>
-          <a href="mailto:victoriakoremusic@gmail.com">victoriakoremusic@gmail.com</a>
+          <a href="mailto:victoriakoremusic@gmail.com" data-cms-link="global.contact-email" data-cms-label="Contact email link"><span data-cms-text="global.contact-email-text" data-cms-label="Contact email address">victoriakoremusic@gmail.com</span></a>
         </div>
       </div>
       <div class="footer-bottom">
