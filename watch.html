@@ -6,6 +6,15 @@
     <meta name="theme-color" content="#11110f" />
     <meta name="description" content="Watch live praise and worship videos from Victoria Ko’re on YouTube." />
     <title>Watch — Victoria Ko’re</title>
+    <script>
+      try {
+        if (localStorage.getItem("victoria-kore-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (error) {
+        console.error("Could not read the saved color theme.", error);
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <script src="supabase-config.js" defer></script>
     <script src="cms.js" defer></script>
@@ -19,6 +28,10 @@
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="index.html">Home</a><a href="bio.html">Bio</a><a href="music.html">Music</a><a href="watch.html" aria-current="page">Watch</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="contact.html">Contact</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></svg>
+      </button>
     </header>
 
     <main id="main">
@@ -78,8 +91,8 @@
       <div class="footer-main">
         <div class="footer-brand"><a class="wordmark" href="index.html" aria-label="Victoria Ko’re home"><img src="assets/images/Victoria_Kore_Logo_white.png" alt="Victoria Ko’re" data-cms-image="global.logo" data-cms-label="Site logo" /></a><p data-cms-text="global.footer.tagline" data-cms-label="Footer tagline">Worship, healing, hope, and transformation.</p></div>
         <div class="footer-column"><h2>Explore</h2><a href="music.html">Music</a><a href="watch.html">Watch</a><a href="gallery.html">Gallery</a></div>
-        <div class="footer-column"><h2>Connect</h2><a class="icon-link" href="https://www.youtube.com/@Victoria_Kore" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/logo-youtube.svg" alt="" /><span>YouTube</span></a><a class="icon-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/instagram.svg" alt="" /><span>Instagram</span></a><a class="icon-link" href="https://www.tiktok.com/" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/tiktok.svg" alt="" /><span>TikTok</span></a></div>
-        <div class="footer-column"><h2>Stream</h2><a class="icon-link" href="https://open.spotify.com/search/Victoria%20Ko%27re" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/spotify.svg" alt="" /><span>Spotify</span></a><a class="icon-link" href="https://music.apple.com/search?term=Victoria%20Ko%27re" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/apple-music.svg" alt="" /><span>Apple Music</span></a><a class="icon-link" href="https://www.youtube.com/@Victoria_Kore" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/logo-youtube.svg" alt="" /><span>YouTube Music</span></a></div>
+        <div class="footer-column"><h2>Connect</h2><a class="icon-link" href="https://www.youtube.com/@Victoria_Kore" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/logo-youtube.svg" alt="" /><span>YouTube</span></a><a class="icon-link" href="https://www.instagram.com/korede_victoria/" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/instagram.svg" alt="" /><span>Instagram</span></a><a class="icon-link" href="https://www.tiktok.com/@victoria_kore?_r=1&amp;_t=ZS-9CFOdwVZFEE" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/tiktok.svg" alt="" /><span>TikTok</span></a></div>
+        <div class="footer-column"><h2>Stream</h2><a class="icon-link" href="https://open.spotify.com/artist/3O565HPMTq89mZdpp3KozW?si=g4NYV3UyT-ychkRVfFxsCQ" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/spotify.svg" alt="" /><span>Spotify</span></a><a class="icon-link" href="https://music.apple.com/search?term=Victoria%20Ko%27re" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/apple-music.svg" alt="" /><span>Apple Music</span></a><a class="icon-link" href="https://www.youtube.com/@Victoria_Kore" target="_blank" rel="noreferrer"><img class="footer-link-icon" src="assets/Icons/logo-youtube.svg" alt="" /><span>YouTube Music</span></a></div>
         <div class="footer-column footer-bookings"><h2>Bookings</h2><a href="contact.html">Make an enquiry <span class="svg-icon icon-arrow-outward" aria-hidden="true"></span></a><a href="mailto:victoriakoremusic@gmail.com" data-cms-link="global.contact-email" data-cms-label="Contact email link"><span data-cms-text="global.contact-email-text" data-cms-label="Contact email address">victoriakoremusic@gmail.com</span></a></div>
       </div>
       <div class="footer-bottom"><p>© <span id="year"></span> Victoria Ko’re. All rights reserved.</p><a class="back-to-top" href="#top">Back to top <span class="svg-icon icon-arrow-up" aria-hidden="true"></span></a></div>

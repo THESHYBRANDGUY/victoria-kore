@@ -6,52 +6,28 @@ const lightbox = document.querySelector(".lightbox");
 const lightboxImage = lightbox?.querySelector("img");
 const lightboxCaption = lightbox?.querySelector(".lightbox-caption");
 const siteHeader = document.querySelector(".site-header");
+const themeToggle = document.querySelector(".theme-toggle");
 
-const pageLoader = document.querySelector("#page-loader");
-if (pageLoader) {
-  const progressBar = pageLoader.querySelector(".page-loader-track");
-  const progressFill = pageLoader.querySelector(".page-loader-fill");
-  const progressLabel = pageLoader.querySelector(".page-loader-value");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const startedAt = performance.now();
-  const animationDuration = prefersReducedMotion ? 180 : 1400;
-  const minimumDuration = prefersReducedMotion ? 250 : 1400;
-  let animationFrame;
-  let completed = false;
+if (themeToggle) {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+  themeToggle.title = `Switch to ${isDark ? "light" : "dark"} mode`;
 
-  const setProgress = (value) => {
-    progressBar.setAttribute("aria-valuenow", String(value));
-    progressFill.style.width = `${value}%`;
-    progressLabel.textContent = `${value}%`;
-  };
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    const nextIsDark = nextTheme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(nextIsDark));
+    themeToggle.setAttribute("aria-label", `Switch to ${nextIsDark ? "light" : "dark"} mode`);
+    themeToggle.title = `Switch to ${nextIsDark ? "light" : "dark"} mode`;
 
-  const animateProgress = (timestamp) => {
-    const progress = Math.min(90, Math.floor(((timestamp - startedAt) / animationDuration) * 18) * 5);
-    setProgress(progress);
-    if (progress < 90) animationFrame = requestAnimationFrame(animateProgress);
-  };
-
-  const finishLoading = () => {
-    if (completed) return;
-    completed = true;
-    const remainingMinimumTime = Math.max(0, minimumDuration - (performance.now() - startedAt));
-
-    window.setTimeout(() => {
-      cancelAnimationFrame(animationFrame);
-      setProgress(100);
-      window.setTimeout(() => {
-        pageLoader.classList.add("is-leaving");
-        window.setTimeout(() => {
-          document.documentElement.classList.remove("home-loading");
-          pageLoader.remove();
-        }, prefersReducedMotion ? 1 : 300);
-      }, prefersReducedMotion ? 0 : 150);
-    }, remainingMinimumTime);
-  };
-
-  animationFrame = requestAnimationFrame(animateProgress);
-  if (document.readyState === "complete") finishLoading();
-  else window.addEventListener("load", finishLoading, { once: true });
+    try {
+      localStorage.setItem("victoria-kore-theme", nextTheme);
+    } catch (error) {
+      console.error("Could not save the selected color theme.", error);
+    }
+  });
 }
 
 document.querySelector("#year").textContent = new Date().getFullYear();

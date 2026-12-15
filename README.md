@@ -8,6 +8,7 @@ The site has dedicated pages for the bio, music, watch, gallery, events, and con
 
 - Edit the marked page copy, photos, and artwork in the site editor at `/admin.html`; the HTML files remain the fallback content and define the page layouts.
 - Replace any placeholder social profile links with Victoria Ko’re’s official profiles.
+- Use the sun/moon control in the navigation to switch between light and dark themes; the selection is saved across pages. Dark theme colors are defined in `styles.css`: `#171a20` main surface, `#1d2128` secondary surface, `#252a32` cards, `#f3efe7` primary text, and `#d9a94f` accent.
 - Replace the illustrative images in `assets/images/` with official press and performance photos, keeping the filenames or updating their paths in the HTML pages and `styles.css`.
 - YouTube video previews load on hover or keyboard focus. To change the videos, update each `.video-card` `data-video-id`, thumbnail, title, and `Watch video` URL in `index.html` and `watch.html`.
 - Spotify and Apple Music buttons currently open search results for Victoria Ko're; replace them with direct artist or release URLs when available.

@@ -9,23 +9,21 @@
       content="Victoria Ko’re, born Oluwakorede Aderonke Adesanya, is a gospel minister using music to inspire worship, healing, hope, and transformation."
     />
     <title>Victoria Ko’re — Gospel Minister</title>
-    <script>document.documentElement.classList.add("home-loading");</script>
+    <script>
+      try {
+        if (localStorage.getItem("victoria-kore-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (error) {
+        console.error("Could not read the saved color theme.", error);
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <script src="supabase-config.js" defer></script>
     <script src="cms.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body data-cms-page="home">
-    <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Loading Victoria Ko’re home page">
-      <div class="page-loader-content">
-        <p class="page-loader-brand">VICTORIA KO’RE</p>
-        <p class="page-loader-label">Loading experience</p>
-        <div class="page-loader-track" role="progressbar" aria-label="Page loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span class="page-loader-fill" aria-hidden="true"></span>
-        </div>
-        <p class="page-loader-value" aria-hidden="true">0%</p>
-      </div>
-    </div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="top">
@@ -55,6 +53,10 @@
         <a href="events.html">Events</a>
         <a href="contact.html">Contact</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></svg>
+      </button>
     </header>
 
     <main id="main">
@@ -87,7 +89,7 @@
             </div>
             <div class="social-links" aria-label="Social profiles">
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/korede_victoria/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
@@ -101,14 +103,14 @@
                 ><img src="assets/Icons/logo-youtube.svg" alt=""
               /></a>
               <a
-                href="https://www.tiktok.com/"
+                href="https://www.tiktok.com/@victoria_kore?_r=1&_t=ZS-9CFOdwVZFEE"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TikTok"
                 ><img src="assets/Icons/tiktok.svg" alt=""
               /></a>
               <a
-                href="https://open.spotify.com/"
+                href="https://open.spotify.com/artist/3O565HPMTq89mZdpp3KozW?si=g4NYV3UyT-ychkRVfFxsCQ"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Spotify"
@@ -157,10 +159,6 @@
               She has shared the stage with Tope Alabi, Bidemi Olaoba, Adeyinka
               Alaseyori, Shola Allyson, Moses Bliss, and more.
             </p>
-            <p data-cms-text="home.bio.paragraph-4" data-cms-label="Biography paragraph 4">
-              A Computer Science graduate of Lagos State Polytechnic, Victoria
-              is also an IT professional at News Central TV in Lagos, Nigeria.
-            </p>
             <a class="arrow-link" href="#contact"
               >Connect with Victoria <span class="svg-icon icon-arrow-outward" aria-hidden="true"></span></a
             >
@@ -202,7 +200,7 @@
           </a>
           <div class="latest-release-copy">
             <div class="section-kicker">
-              <span>New</span><span>Latest release</span>
+              <span>New</span><span>Releasing Soon</span>
             </div>
             <p class="eyebrow">Afro-gospel</p>
             <h2 data-cms-text="home.music.latest-title" data-cms-label="Latest release title">Polongo</h2>
@@ -225,7 +223,7 @@
                 <span>YouTube</span>
               </a>
               <a
-                href="https://open.spotify.com/search/Victoria%20Ko%27re"
+                href="https://open.spotify.com/artist/3O565HPMTq89mZdpp3KozW?si=FEZl6rBmSRWcTMUTIA_u0g"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Find Victoria Ko're on Spotify"
@@ -266,7 +264,7 @@
         <div class="stream-grid">
           <a
             class="stream-card reveal"
-            href="https://open.spotify.com/search/Victoria%20Ko%27re"
+            href="https://open.spotify.com/artist/3O565HPMTq89mZdpp3KozW?si=FEZl6rBmSRWcTMUTIA_u0g"
             target="_blank"
             rel="noreferrer"
           >
@@ -478,7 +476,7 @@
               data-cms-label="Home gallery photo 1 alt text"
               alt="Victoria Ko’re gallery photo Kore-103"
               loading="lazy"
-            /><span>01 — Kore-103</span>
+            />
           </button>
           <button
             class="gallery-item reveal"
@@ -495,7 +493,7 @@
               data-cms-label="Home gallery photo 2 alt text"
               alt="Victoria Ko’re gallery photo Kore-163"
               loading="lazy"
-            /><span>02 — Kore-163</span>
+            />
           </button>
           <button
             class="gallery-item reveal"
@@ -512,7 +510,7 @@
               data-cms-label="Home gallery photo 3 alt text"
               alt="Victoria Ko’re gallery photo Kore-204"
               loading="lazy"
-            /><span>03 — Kore-204</span>
+            />
           </button>
           <button
             class="gallery-item gallery-item-wide reveal"
@@ -529,7 +527,7 @@
               data-cms-label="Home gallery photo 4 alt text"
               alt="Victoria Ko’re gallery photo Kore-262"
               loading="lazy"
-            /><span>04 — Kore-262</span>
+            />
           </button>
         </div>
         <p class="content-note">
@@ -690,7 +688,7 @@
           >
           <a
             class="icon-link"
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/korede_victoria/"
             target="_blank"
             rel="noreferrer"
             ><img
@@ -701,7 +699,7 @@
           >
           <a
             class="icon-link"
-            href="https://www.tiktok.com/"
+            href="https://www.tiktok.com/@victoria_kore?_r=1&amp;_t=ZS-9CFOdwVZFEE"
             target="_blank"
             rel="noreferrer"
             ><img
@@ -715,7 +713,7 @@
           <h2>Stream</h2>
           <a
             class="icon-link"
-            href="https://open.spotify.com/search/Victoria%20Ko%27re"
+            href="https://open.spotify.com/artist/3O565HPMTq89mZdpp3KozW?si=g4NYV3UyT-ychkRVfFxsCQ"
             target="_blank"
             rel="noreferrer"
             ><img

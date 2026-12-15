@@ -9,6 +9,15 @@
       content="Explore “My Joy,” “Iyanu,” and “Unscripted Worship” by Victoria Ko’re."
     />
     <title>Music — Victoria Ko’re</title>
+    <script>
+      try {
+        if (localStorage.getItem("victoria-kore-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (error) {
+        console.error("Could not read the saved color theme.", error);
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <script src="supabase-config.js" defer></script>
     <script src="cms.js" defer></script>
@@ -39,6 +48,10 @@
         ><a href="watch.html">Watch</a><a href="gallery.html">Gallery</a
         ><a href="events.html">Events</a><a href="contact.html">Contact</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></svg>
+      </button>
     </header>
 
     <main id="main">
@@ -236,7 +249,7 @@
             /><span>YouTube</span></a
           ><a
             class="icon-link"
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/korede_victoria/"
             target="_blank"
             rel="noreferrer"
             ><img
@@ -246,7 +259,7 @@
             /><span>Instagram</span></a
           ><a
             class="icon-link"
-            href="https://www.tiktok.com/"
+            href="https://www.tiktok.com/@victoria_kore?_r=1&amp;_t=ZS-9CFOdwVZFEE"
             target="_blank"
             rel="noreferrer"
             ><img
@@ -260,7 +273,7 @@
           <h2>Stream</h2>
           <a
             class="icon-link"
-            href="https://open.spotify.com/search/Victoria%20Ko%27re"
+            href="https://open.spotify.com/artist/3O565HPMTq89mZdpp3KozW?si=g4NYV3UyT-ychkRVfFxsCQ"
             target="_blank"
             rel="noreferrer"
             ><img

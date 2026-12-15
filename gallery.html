@@ -9,6 +9,15 @@
       content="Explore moments from Victoria Ko’re’s music, praise gatherings, and live performances."
     />
     <title>Gallery — Victoria Ko’re</title>
+    <script>
+      try {
+        if (localStorage.getItem("victoria-kore-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (error) {
+        console.error("Could not read the saved color theme.", error);
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <script src="supabase-config.js" defer></script>
     <script src="cms.js" defer></script>
@@ -39,6 +48,10 @@
         ><a href="gallery.html" aria-current="page">Gallery</a
         ><a href="events.html">Events</a><a href="contact.html">Contact</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></svg>
+      </button>
     </header>
 
     <main id="main">
@@ -80,7 +93,7 @@
                 data-cms-alt="gallery.photo-01-alt"
                 data-cms-alt-label="Gallery photo 1 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-01-caption" data-cms-label="Gallery photo 1 caption">01 — Kore-103</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -96,7 +109,7 @@
                 data-cms-alt="gallery.photo-02-alt"
                 data-cms-alt-label="Gallery photo 2 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-02-caption" data-cms-label="Gallery photo 2 caption">02 — Kore-163</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -112,7 +125,7 @@
                 data-cms-alt="gallery.photo-03-alt"
                 data-cms-alt-label="Gallery photo 3 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-03-caption" data-cms-label="Gallery photo 3 caption">03 — Kore-204</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -128,7 +141,7 @@
                 data-cms-alt="gallery.photo-04-alt"
                 data-cms-alt-label="Gallery photo 4 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-04-caption" data-cms-label="Gallery photo 4 caption">04 — Kore-225</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -144,7 +157,7 @@
                 data-cms-alt="gallery.photo-05-alt"
                 data-cms-alt-label="Gallery photo 5 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-05-caption" data-cms-label="Gallery photo 5 caption">05 — Kore-227</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -160,7 +173,7 @@
                 data-cms-alt="gallery.photo-06-alt"
                 data-cms-alt-label="Gallery photo 6 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-06-caption" data-cms-label="Gallery photo 6 caption">06 — Kore-228</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -176,7 +189,7 @@
                 data-cms-alt="gallery.photo-07-alt"
                 data-cms-alt-label="Gallery photo 7 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-07-caption" data-cms-label="Gallery photo 7 caption">07 — Kore-262</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -192,7 +205,7 @@
                 data-cms-alt="gallery.photo-08-alt"
                 data-cms-alt-label="Gallery photo 8 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-08-caption" data-cms-label="Gallery photo 8 caption">08 — Kore-274</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -208,7 +221,7 @@
                 data-cms-alt="gallery.photo-09-alt"
                 data-cms-alt-label="Gallery photo 9 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-09-caption" data-cms-label="Gallery photo 9 caption">09 — Kore-277</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -224,7 +237,7 @@
                 data-cms-alt="gallery.photo-10-alt"
                 data-cms-alt-label="Gallery photo 10 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-10-caption" data-cms-label="Gallery photo 10 caption">10 — Kore-279</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -240,7 +253,7 @@
                 data-cms-alt="gallery.photo-11-alt"
                 data-cms-alt-label="Gallery photo 11 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-11-caption" data-cms-label="Gallery photo 11 caption">11 — Kore-282</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -256,7 +269,7 @@
                 data-cms-alt="gallery.photo-12-alt"
                 data-cms-alt-label="Gallery photo 12 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-12-caption" data-cms-label="Gallery photo 12 caption">12 — Kore-286</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -272,7 +285,7 @@
                 data-cms-alt="gallery.photo-13-alt"
                 data-cms-alt-label="Gallery photo 13 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-13-caption" data-cms-label="Gallery photo 13 caption">13 — Kore-288 2</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -288,7 +301,7 @@
                 data-cms-alt="gallery.photo-14-alt"
                 data-cms-alt-label="Gallery photo 14 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-14-caption" data-cms-label="Gallery photo 14 caption">14 — Kore-288</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -304,7 +317,7 @@
                 data-cms-alt="gallery.photo-15-alt"
                 data-cms-alt-label="Gallery photo 15 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-15-caption" data-cms-label="Gallery photo 15 caption">15 — Kore-306</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -320,7 +333,7 @@
                 data-cms-alt="gallery.photo-16-alt"
                 data-cms-alt-label="Gallery photo 16 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-16-caption" data-cms-label="Gallery photo 16 caption">16 — Kore-308</span>
+              />
             </button>
             <button
               class="gallery-item reveal"
@@ -336,7 +349,7 @@
                 data-cms-alt="gallery.photo-17-alt"
                 data-cms-alt-label="Gallery photo 17 alt text"
                 loading="lazy"
-              /><span data-cms-text="gallery.photo-17-caption" data-cms-label="Gallery photo 17 caption">17 — Kore-311</span>
+              />
             </button>
           </div>
           <p class="page-note" data-cms-text="gallery.section.note" data-cms-label="Gallery note">
@@ -383,7 +396,7 @@
             /><span>YouTube</span></a
           ><a
             class="icon-link"
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/korede_victoria/"
             target="_blank"
             rel="noreferrer"
             ><img
@@ -393,7 +406,7 @@
             /><span>Instagram</span></a
           ><a
             class="icon-link"
-            href="https://www.tiktok.com/"
+            href="https://www.tiktok.com/@victoria_kore?_r=1&amp;_t=ZS-9CFOdwVZFEE"
             target="_blank"
             rel="noreferrer"
             ><img
@@ -407,7 +420,7 @@
           <h2>Stream</h2>
           <a
             class="icon-link"
-            href="https://open.spotify.com/search/Victoria%20Ko%27re"
+            href="https://open.spotify.com/artist/3O565HPMTq89mZdpp3KozW?si=g4NYV3UyT-ychkRVfFxsCQ"
             target="_blank"
             rel="noreferrer"
             ><img
