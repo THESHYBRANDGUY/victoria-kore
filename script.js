@@ -13,6 +13,8 @@ if (themeToggle) {
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
   themeToggle.title = `Switch to ${isDark ? "light" : "dark"} mode`;
+  const themeLabel = themeToggle.querySelector(".theme-toggle-label");
+  if (themeLabel) themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
 
   themeToggle.addEventListener("click", () => {
     const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -21,6 +23,7 @@ if (themeToggle) {
     themeToggle.setAttribute("aria-pressed", String(nextIsDark));
     themeToggle.setAttribute("aria-label", `Switch to ${nextIsDark ? "light" : "dark"} mode`);
     themeToggle.title = `Switch to ${nextIsDark ? "light" : "dark"} mode`;
+    if (themeLabel) themeLabel.textContent = nextIsDark ? "Light mode" : "Dark mode";
 
     try {
       localStorage.setItem("victoria-kore-theme", nextTheme);
